@@ -210,7 +210,7 @@ window.XNDemoView = (function () {
     const uid = (function () {
       try { return localStorage.getItem("uid") || "judge"; } catch (e) { return "judge"; }
     })();
-    fetch((window.XN_API || "https://peiniai.cn/xn") + "/facts?uid=" + encodeURIComponent(uid),
+    fetch((window.XN_API || "https://your-domain.example/xn") + "/facts?uid=" + encodeURIComponent(uid),
           { cache: "no-store" })
       .then(function (r) { return r.json(); })
       .then(function (d) {

@@ -18,7 +18,7 @@
 /* ===== */
 
 const $ = function (id){ return document.getElementById(id); };
-const API = "https://peiniai.cn/xn";
+const API = "https://your-domain.example/xn";
 const GO_LOGIN = "/login.html?next=" + encodeURIComponent(location.pathname);
 
 /* ---------- 演示模式状态（T6-T10） ---------- */
@@ -1064,7 +1064,7 @@ async function loadFacts(){
   if (!box) return;
   try {
     const uid = encodeURIComponent((function(){ try { return localStorage.getItem("uid") || "judge"; } catch(e){ return "judge"; } })());
-    const r = await fetch((window.XN_API || "https://peiniai.cn/xn") + "/facts?uid=" + uid, { cache: "no-store" });
+    const r = await fetch((window.XN_API || "https://your-domain.example/xn") + "/facts?uid=" + uid, { cache: "no-store" });
     const d = await r.json();
     const kinds = (d && d.kinds) || {};
     const label = {people:"人物", events:"事件", plans:"计划", health:"身体", likes:"喜欢", dislikes:"不喜欢", promises:"答应过", name:"名字"};

@@ -110,3 +110,17 @@ uvicorn 你的主应用:app --port 7864
 **陪伴不该按人民币计费。**
 
 肖像与角色素材仅用于比赛演示，不随代码授权商用。
+
+
+---
+
+## 部署时要改的一处
+
+前端接口地址是占位符，跑之前换成你自己的：
+
+```
+dist/app.js          XN_API = "https://your-domain.example/xn"
+dist/demo/index.js   同一处
+```
+
+`backend/` 里的 `xn.py` 需要挂在你的 FastAPI 上，并配好 `config.py` 里的模型 key。

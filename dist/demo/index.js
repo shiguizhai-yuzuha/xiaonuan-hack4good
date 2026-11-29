@@ -4,7 +4,7 @@
   const S = window.XNDemoScript, D = window.XNDemo, V = window.XNDemoView, L = window.XNDemoLive;
 
   // API 基址（app.js 里的常量可能是旧值，这里统一）
-  window.XN_API = window.XN_API || "https://peiniai.cn/xn";
+  window.XN_API = window.XN_API || "https://your-domain.example/xn";
 
   let bound = false;
   let lastIdx = -1;
@@ -173,7 +173,7 @@
       setTimeout(function(){ (async function () {
         try {
           const uid = encodeURIComponent(L.uid());
-          const r = await fetch((window.XN_API || "https://peiniai.cn/xn") + "/facts?uid=" + uid, { cache: "no-store" });
+          const r = await fetch((window.XN_API || "https://your-domain.example/xn") + "/facts?uid=" + uid, { cache: "no-store" });
           const d = await r.json();
           const kinds = (d && d.kinds) || {};
           const label = { name: "名字", people: "人物", events: "事件", plans: "计划",
